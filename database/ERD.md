@@ -16,10 +16,10 @@ study_sessions
 -----
 session_id (PK)
 user_id (FK)
-mode
+study_mode
 start_time
 end_time
-duration
+duration_minutes
 
 ## Smartphone Events
 
@@ -29,6 +29,7 @@ event_id (PK)
 session_id (FK)
 event_time
 event_duration
+event_type
 
 ## Recommendations
 
@@ -36,7 +37,7 @@ recommendations
 -----
 recommendation_id (PK)
 user_id (FK)
-message
+recommendation_text
 created_at
 
 ## Feedback
