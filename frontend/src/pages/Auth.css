@@ -1,72 +1,220 @@
 .auth-container {
   min-height: 100vh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f3f4f6;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  position: relative;
+
+  /* Realistic study desk background */
+  background-image:
+    linear-gradient(
+      rgba(3, 20, 48, 0.65),
+      rgba(3, 20, 48, 0.72)
+    ),
+    url("/background.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
+/* Glass login card */
 .auth-card {
   width: 100%;
-  max-width: 360px;
-  background: white;
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  max-width: 460px;
+  padding: 28px 35px;
+  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
+
+  background: rgba(13, 42, 78, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 22px;
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
   text-align: left;
 }
 
-.auth-card h1 {
-  margin: 0;
+/* iDesk branding */
+.auth-brand {
   text-align: center;
-  color: #4f46e5;
+  margin-bottom: 15px;
+}
+
+.auth-brand h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: white;
+}
+
+.auth-brand h1 span {
+  color: #27d5d0;
+}
+
+.auth-brand p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 7px;
+}
+
+/* Welcome heading */
+.auth-card h2 {
+  text-align: center;
+  color: white;
+  font-size: 27px;
+  font-weight: 650;
+  margin: 0 0 8px;
 }
 
 .subtitle {
   text-align: center;
-  color: #6b7280;
-  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  margin: 0 0 15px;
 }
 
+/* Input labels */
 .auth-card label {
-  font-size: 14px;
-  margin-top: 12px;
-  color: #374151;
-}
-
-.auth-card input {
-  padding: 10px;
-  margin-top: 4px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.auth-card button {
-  margin-top: 20px;
-  padding: 10px;
-  background: #4f46e5;
+  font-size: 13px;
   color: white;
-  border: none;
-  border-radius: 6px;
+  font-weight: 500;
+  margin: 9px 0 5px;
+}
+
+/* Email and password fields */
+.auth-card input {
+  width: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+
+  color: white;
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+
+  outline: none;
+  transition: 0.3s;
+}
+
+.auth-card input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.auth-card input:focus {
+  border-color: #28d3d0;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(40, 211, 208, 0.12);
+}
+
+/* Main Sign In button */
+.auth-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 18px;
+
+  color: white;
   font-size: 15px;
+  font-weight: 650;
+
+  background: linear-gradient(100deg, #2878e8, #20c9c5);
+  border: none;
+  border-radius: 30px;
+
   cursor: pointer;
+  transition: 0.3s;
 }
 
 .auth-card button:hover {
-  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(32, 201, 197, 0.3);
 }
 
-.error {
-  color: #dc2626;
+/* Google login button */
+.auth-card .google-button {
+  margin-top: 18px;
+  background: white;
+  color: #263548;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  box-shadow: none;
+}
+
+.auth-card .google-button:hover {
+  background: #f0f6ff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 13px;
-  margin: 8px 0 0;
 }
 
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Register link */
 .switch {
   text-align: center;
-  font-size: 14px;
-  margin-top: 16px;
+  font-size: 13px;
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.switch a {
+  color: #35e0d8;
+  font-weight: 650;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+/* Error message */
+.error {
+  color: #ffaaaa;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 30px 23px;
+  }
+
+  .auth-brand h1 {
+    font-size: 32px;
+  }
+
+  .auth-card h2 {
+    font-size: 23px;
+  }
 }
