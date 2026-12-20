@@ -1,52 +1,155 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import {
+  House,
+  Timer,
+  Camera,
+  History,
+  Lightbulb,
+  ChartColumn,
+  Settings,
+  LogOut,
+} from "lucide-react";
 import "../pages/Dashboard.css";
+import "./DashboardLayout.css";
+import Brand from "./Brand";
 
-const menu = [
-  { to: "/dashboard", label: "🏠 Overview", end: true },
-  { to: "/dashboard/study", label: "⏱️ Study Session" },
-  { to: "/dashboard/monitoring", label: "📱 Distraction Monitoring" },
-  { to: "/dashboard/history", label: "🗂️ Distraction History" },
-  { to: "/dashboard/recommendations", label: "💡 Recommendations" },
-  { to: "/dashboard/analytics", label: "📊 Progress & Analytics" },
-  { to: "/dashboard/settings", label: "⚙️ Profile & Settings" },
+const groups = [
+  {
+    title: "MAIN",
+    items: [
+      { to: "/dashboard", label: "Home", icon: House, end: true },
+      { to: "/dashboard/study", label: "Study Session", icon: Timer },
+      { to: "/dashboard/monitoring", label: "Monitoring", icon: Camera },
+      { to: "/dashboard/history", label: "History", icon: History },
+    ],
+  },
+  {
+    title: "INSIGHTS",
+    items: [
+      {
+        to: "/dashboard/recommendations",
+        label: "Recommendations",
+        icon: Lightbulb,
+      },
+      { to: "/dashboard/analytics", label: "Analytics", icon: ChartColumn },
+    ],
+  },
+  {
+    title: "SYSTEM",
+    items: [
+      {
+        to: "/dashboard/settings",
+        label: "Profile & Settings",
+        icon: Settings,
+      },
+    ],
+  },
 ];
 
 function DashboardLayout() {
+  const navigate = useNavigate();
+  const name = "Student";
+
+  const [avatar, setAvatar] = useState(() => {
+    try {
+      return localStorage.getItem("idesk_avatar") || "";
+    } catch {
+      return "";
+    }
+  });
+
+  // Crop the chosen photo to a small square so it fits in browser storage
+  const handlePhoto = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const size = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const side = Math.min(img.width, img.height);
+      canvas
+        .getContext("2d")
+        .drawImage(
+          img,
+          (img.width - side) / 2,
+          (img.height - side) / 2,
+          side,
+          side,
+          0,
+          0,
+          size,
+          size,
+        );
+      const data = canvas.toDataURL("image/jpeg", 0.85);
+      setAvatar(data);
+      try {
+        localStorage.setItem("idesk_avatar", data);
+      } catch {
+        // storage full or blocked: the photo still shows for this visit
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  };
+
   return (
-    <div className="dashboard">
-      {/* Sidebar (same classes as Wafiqah's design) */}
-      <aside className="sidebar">
-        <h2 className="dashboard-logo">
-          iDesk<span>.</span>
-        </h2>
-
-        <p className="menu-title">MENU</p>
-
-        <nav>
-          {menu.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                isActive ? "menu-item active" : "menu-item"
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="sidebar-bottom">
-          <NavLink to="/login" className="menu-item">
-            ↪ Log Out
-          </NavLink>
+    <div className="gl-app">
+      <aside className="gl-side glass">
+        <div className="gl-brand">
+          <Brand size={36} />
         </div>
+
+        <label className="gl-profile">
+          <input type="file" accept="image/*" hidden onChange={handlePhoto} />
+          <div className="gl-avatar">
+            {avatar ? <img src={avatar} alt="Profile" /> : name[0]}
+            <i className="gl-avatar-edit">
+              <Camera size={11} />
+            </i>
+          </div>
+          <div className="gl-profile-text">
+            <strong>{name}</strong>
+            <small>Tap photo to change</small>
+          </div>
+        </label>
+
+        {groups.map((g) => (
+          <div key={g.title}>
+            <p className="gl-group">{g.title}</p>
+            {g.items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    isActive ? "gl-link active" : "gl-link"
+                  }
+                >
+                  <Icon size={19} strokeWidth={2} />
+                  {item.label}
+                </NavLink>
+              );
+            })}
+          </div>
+        ))}
+
+        <button
+          className="gl-link gl-logout"
+          onClick={() => navigate("/login")}
+        >
+          <LogOut size={19} strokeWidth={2} />
+          Log Out
+        </button>
       </aside>
 
-      {/* Each page appears here */}
-      <main className="dashboard-main">
-        <Outlet />
+      <main className="gl-main glass">
+        <Outlet context={{ avatar, name }} />
       </main>
     </div>
   );
