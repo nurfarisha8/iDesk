@@ -1,0 +1,27 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  color: #0a2a5e;
+}
+.brand b {
+  color: #14b8a6;
+}
+.brand-mark {
+  width: auto;
+  display: block;
+  box-sizing: border-box;
+}
+.brand.on-dark {
+  color: #fff;
+}
+.brand.on-dark .brand-mark {
+  background: #fff;
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+}
