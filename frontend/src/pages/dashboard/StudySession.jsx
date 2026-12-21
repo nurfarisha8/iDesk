@@ -12,6 +12,7 @@ import {
 import "./StudySession.css";
 
 const FOCUS = 25 * 60;
+const SESSION_STORAGE_KEY = "idesk_study_sessions";
 const BREAK = 5 * 60;
 const presets = [15, 25, 45, 60];
 const R = 112;
@@ -24,6 +25,37 @@ export default function StudySession() {
   const [round, setRound] = useState(1);
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
+
+  const saveCompletedSession = (completedMinutes, sessionMode) => {
+    try {
+      const saved = localStorage.getItem(SESSION_STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      const existingSessions = Array.isArray(parsed) ? parsed : [];
+
+      const newSession = {
+        id: Date.now(),
+        date: new Date().toISOString(),
+        time: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        mode: sessionMode,
+        minutes: completedMinutes,
+        interactions: 0,
+      };
+
+      const updatedSessions = [newSession, ...existingSessions];
+
+      localStorage.setItem(
+        SESSION_STORAGE_KEY,
+        JSON.stringify(updatedSessions)
+      );
+
+      window.dispatchEvent(new Event("idesk-sessions-updated"));
+    } catch (error) {
+      console.error("Unable to save study session:", error);
+    }
+  };
 
   useEffect(() => {
     if (!running) return;
@@ -38,6 +70,8 @@ export default function StudySession() {
     if (secondsLeft > 0) return;
     if (mode === "pomodoro") {
       if (phase === "focus") {
+        saveCompletedSession(25, "Pomodoro");
+
         setPhase("break");
         setSecondsLeft(BREAK);
       } else {
@@ -46,6 +80,7 @@ export default function StudySession() {
         setSecondsLeft(FOCUS);
       }
     } else {
+      saveCompletedSession(minutes, "Timer");
       setRunning(false);
     }
   }, [secondsLeft, mode, phase]);
