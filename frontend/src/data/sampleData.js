@@ -35,7 +35,7 @@ export const sampleEvents = [
     id: 1,
     time: "2026-12-20T14:25:00",
     duration: 5,
-    type: "presence",
+    type: "holding",
     label: "potential",
   },
   {
